@@ -1,0 +1,29 @@
+# Render service definition (replace placeholders before use)
+services:
+  - type: web
+    name: reguard-backend
+    env: python
+    repo: <GITHUB_USERNAME>/<REPO_NAME>
+    branch: main
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker app.main:app --bind 0.0.0.0:$PORT
+    root: backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        value: <YOUR_MONGODB_URI>
+      - key: SECRET_KEY
+        value: <YOUR_SECRET_KEY>
+      - key: OPENAI_API_KEY
+        value: <YOUR_OPENAI_API_KEY>
+      - key: S3_BUCKET
+        value: <YOUR_S3_BUCKET>
+      - key: S3_KEY
+        value: <YOUR_S3_KEY>
+      - key: S3_SECRET
+        value: <YOUR_S3_SECRET>
+
+# Notes:
+# - Replace <GITHUB_USERNAME>/<REPO_NAME> with your repository.
+# - Do NOT commit real secrets into source control. Use Render dashboard to set secrets.
